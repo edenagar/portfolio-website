@@ -1,29 +1,16 @@
-import React from 'react';
-import Box from '@mui/material/Box';
-import Typography from '@mui/material/Typography';
-import Link from '@mui/material/Link';
-
-const Footer = () => {
-  const email = 'nagar.eden6@gmail.com';
-
+export default function Footer() {
   return (
-    <Box
-      sx={{
-        bgcolor: 'black',
-        p: 3,
-        mt: 'auto'
-      }}
-      component="footer"
-    >
-      <Typography variant="h6" align="center" gutterBottom color="white">
-        Feel free to contact me for any questions, send me an email at{' '}
-        <Link href={`mailto:${email}`} color="inherit">
-          {email}
-        </Link>
-        .
-      </Typography>
-    </Box>
+    <footer className="site-footer">
+      <div className="footer-inner page-width">
+        <div>
+          <h2 className="eyebrow">Contact</h2>
+          <a className="email-link" href="mailto:nagar.eden6@gmail.com">nagar.eden6@gmail.com</a>
+        </div>
+        <div className="social-links">
+          <a href="https://github.com/edenagar">GitHub <span aria-hidden="true">↗</span></a>
+          <a href="https://www.linkedin.com/in/edennagar/">LinkedIn <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </footer>
   );
-};
-
-export default Footer;
+}

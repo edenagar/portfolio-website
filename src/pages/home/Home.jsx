@@ -1,92 +1,53 @@
-import React, { useRef, useEffect } from 'react';
-import Grid from '@mui/material/Grid';
-import Container from '@mui/material/Container';
-import Box from '@mui/material/Box';
-import { useTheme } from '@mui/material/styles';
-import { useMediaQuery } from '@mui/material';
+import { useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import Introduction from './Introduction';
 import Timeline from './Timeline';
 import Skills from './Skills';
-import { performCanvasManipulations } from './NNV';
+import './home.css';
 
-const Home = () => {
-  const canvasRef1 = useRef(null);
-  const theme = useTheme();
-  const isSmallScreen = useMediaQuery(theme.breakpoints.down('sm'));
-
+export default function Home() {
+  const location = useLocation();
   useEffect(() => {
-    const updateCanvasSize = () => {
-      if (canvasRef1.current) {
-        canvasRef1.current.width = window.innerWidth;
-        canvasRef1.current.height = Math.max(
-          document.body.scrollHeight,
-          document.documentElement.scrollHeight
-        );
-      }
-    };
-
-    updateCanvasSize();
-    window.addEventListener('resize', updateCanvasSize);
-
-    const animation1 = performCanvasManipulations(
-      canvasRef1,
-      isSmallScreen ? undefined : 0.35,
-      0.80,
-      0.95
-    );
-
-    return () => {
-      if (animation1 && animation1.cleanup) animation1.cleanup();
-      window.removeEventListener('resize', updateCanvasSize);
-    };
-  }, [isSmallScreen]);
+    // The router owns the outer hash, so the browser cannot focus the inner fragment.
+    const heading = document.getElementById(location.hash.slice(1));
+    if (heading) {
+      heading.focus({ preventScroll: true });
+      (heading.closest('section') || heading).scrollIntoView({ block: 'start' });
+    }
+  }, [location]);
 
   return (
-    <>
-      <canvas
-        id="canvas1"
-        ref={canvasRef1}
-        style={{
-          position: 'fixed',
-          top: 0,
-          left: 0,
-          width: '100%',
-          height: '100%',
-          zIndex: -1,
-          opacity: isSmallScreen ? 0.25 : 0.4,
-        }}
-      />
-      <Box
-        component="main"
-        sx={{
-          minHeight: '100vh',
-          display: 'flex',
-          flexDirection: 'column',
-        }}
-      >
-        <Container
-          maxWidth="lg"
-          sx={{
-            display: 'flex',
-            flexDirection: 'column',
-            flex: 1,
-          }}
-        >
-          <Grid container spacing={0}>
-            <Grid item xs={12}>
-              <Introduction />
-            </Grid>
-            <Grid item xs={12}>
-              <Timeline />
-            </Grid>
-            <Grid item xs={12}>
-              <Skills />
-            </Grid>
-          </Grid>
-        </Container>
-      </Box>
-    </>
+    <div className="portfolio page-width">
+      <Introduction />
+      <section className="paper-feature" aria-labelledby="research">
+        <div className="feature-rail">
+          <p className="eyebrow">01 / Publication</p>
+          <p className="venue" id="venue">NeurIPS 2026</p>
+          <span className="poster-status" id="poster-status">Accepted poster</span>
+        </div>
+        <div>
+          <h2 tabIndex={-1} id="research" aria-describedby="venue poster-status">Beyond Oversquashing: Understanding Signal Propagation in GNNs Via Observables</h2>
+          <p className="byline"><strong>Eden Nagar</strong>, Ya-Wei Eileen Lin, Ron Levie</p>
+          <div className="paper-question">
+            <p className="eyebrow">The question</p>
+            <p>How can we tell how much information from one part of a graph reaches another?</p>
+            <p>We use observables to measure where a signal is concentrated and how much of it reaches a chosen region.</p>
+            <a className="paper-link" href="https://arxiv.org/abs/2605.13383">Read on arXiv <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </section>
+      <section className="editorial-row project" aria-labelledby="aligner">
+        <p className="eyebrow">02 / Selected project</p>
+        <div>
+          <h2 id="aligner">DNA sequence aligner</h2>
+          <p className="project-context">Prof. Ayelet Lamm’s Lab · Technion AI Hub</p>
+          <p>To align DNA sequences, I extended the Needleman-Wunsch algorithm with a normal weight distribution. I also built the user interface for the lab.</p>
+          <p className="eyebrow related">Other project topics</p>
+          <p>Deep learning, sequential analysis, face recognition, cryptography, and multi-agent systems.</p>
+        </div>
+      </section>
+      <Timeline />
+      <Skills />
+    </div>
   );
-};
-
-export default Home;
+}

@@ -115,7 +115,8 @@ const theme = createTheme({
         MuiCssBaseline: {
             styleOverrides: {
                 body: {
-                    backgroundColor: '#111', // Dark background
+                    backgroundColor: 'var(--ink)',
+                    color: 'var(--text)',
                     minHeight: '100vh',
                 },
             },

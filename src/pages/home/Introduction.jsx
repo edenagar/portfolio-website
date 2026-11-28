@@ -1,71 +1,41 @@
-import React from 'react';
-import Box from '@mui/material/Box';
-import Container from '@mui/material/Container';
-import Typography from '@mui/material/Typography';
-import Grid from '@mui/material/Grid';
-import { styled } from '@mui/material/styles';
+import Button from '@mui/material/Button';
+import { Link } from 'react-router-dom';
 
-// Add styled component for typing animation
-const TypingText = styled(Typography)(({ theme }) => ({
-  '@keyframes typing': {
-    from: {
-      width: 0,
-    },
-    to: {
-      width: '11ch', // Adjust this to match the exact length of "Hi! I'm Eden"
-    },
-  },
+const nodes = [[42,160],[80,92],[102,211],[135,135],[158,50],[183,194],[213,100],[239,242],[263,158],[287,55],[320,204],[344,110],[381,157]];
+const signal = 'M42 160 135 135 213 100 263 158 344 110 381 157';
 
-  '@keyframes blink': {
-    '50%': {
-      borderRightColor: 'transparent',
-    },
-  },
-
-  display: 'inline-block',
-  overflow: 'hidden',
-  whiteSpace: 'nowrap',
-  width: 'fit-content',
-  paddingRight: theme.spacing(0.5),
-  animation: 'typing 3s steps(11, end), blink 1s step-end infinite',
-  borderRight: '2px solid white',
-  marginBottom: theme.spacing(3), // Use theme spacing
-}));
-
-const Introduction = () => {
+function GraphFigure() {
   return (
-    <Box
-      sx={{
-        pt: { xs: 16, md: 20 }, // Increased padding to account for fixed navbar (64px + extra space)
-        pb: { xs: 16, md: 8 },
-        textAlign: { xs: 'center', md: 'left' },
-        color: 'white',
-      }}
-    >
-      <Container>
-        <Grid container spacing={3}>
-          <Grid item xs={12} md={8}> {/* Limit width for better readability */}
-            <TypingText variant="h2" component="h1">
-              Hi! I'm Eden
-            </TypingText>
-            <Typography
-              variant="h5"
-              component="p"
-              sx={{
-                fontWeight: 400,
-                lineHeight: 1.6,
-                maxWidth: '620px', // Optimal reading length
-                mb: 3, // Theme spacing
-              }}
-            >
-              I'm an AI Research Team Lead at Unframe, working on machine learning and improving agentic workflows. I hold an M.Sc. in Mathematics from the Technion, where I researched graph neural networks.
-            </Typography>
-          </Grid>
-        </Grid>
-      </Container>
-    </Box>
+    <figure className="graph-figure" aria-hidden="true">
+      <svg viewBox="0 0 420 278" focusable="false">
+        <g fill="none" stroke="#48877f" strokeWidth="1.2">
+          <path d="M42 160 80 92 158 50 213 100 287 55 344 110 381 157 320 204 239 242 183 194 102 211 42 160 M80 92 135 135 102 211 M158 50 135 135 183 194 213 100 M183 194 263 158 239 242 M287 55 263 158 320 204 344 110" />
+          <path d={signal} stroke="#f3ad7f" strokeWidth="1.8" />
+          <path className="graph-signal" d={signal} stroke="#fff0cb" strokeWidth="3" pathLength="100" />
+        </g>
+        {nodes.map(([x,y]) => <circle key={x} cx={x} cy={y} r="4" fill="#a5c8bd" stroke="#172824" strokeWidth="2" />)}
+        <circle cx="263" cy="158" r="14" fill="none" stroke="#c98b60" />
+        <circle cx="263" cy="158" r="6" fill="#ffbb8d" />
+      </svg>
+      <figcaption><span>Fig. 01</span>Signal propagation</figcaption>
+    </figure>
   );
-};
+}
 
-export default Introduction;
-
+export default function Introduction() {
+  return (
+    <section className="hero" aria-labelledby="name">
+      <div>
+        <p className="eyebrow"><span className="accent-rule" />Mathematics &amp; machine learning</p>
+        <h1 id="name" tabIndex={-1}>Eden Nagar</h1>
+        <p className="role">AI Research Team Lead at Unframe</p>
+        <p className="hero-bio">At the Technion, I studied how information travels through graph neural networks for my M.Sc. in Mathematics.</p>
+        <div className="hero-actions">
+          <Button className="research-button" component={Link} to="/#research" disableRipple>Explore my research <span aria-hidden="true">↓</span></Button>
+          <a className="text-link" href="mailto:nagar.eden6@gmail.com">Contact me</a>
+        </div>
+      </div>
+      <GraphFigure />
+    </section>
+  );
+}
