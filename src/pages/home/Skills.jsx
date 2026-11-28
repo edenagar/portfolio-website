@@ -9,19 +9,15 @@ const Skills = () => {
     const skillCategories = [
         {
             title: "Programming Languages",
-            skills: ["Python", "JavaScript", "C++"]
+            skills: ["Python", "JavaScript", "C++", "C", "MATLAB"]
         },
         {
-            title: "Web Technologies",
-            skills: ["React", "Node.js", "HTML/CSS", "Material-UI"]
+            title: "AI/ML & Simulation",
+            skills: ["PyTorch", "PyTorch Lightning", "PyTorch Geometric", "Graph Neural Networks", "Agentic systems", "Agent-based modeling"]
         },
         {
-            title: "Data Science & ML",
-            skills: ["PyTorch", "Graph Neural Networks", "Data Analysis"]
-        },
-        {
-            title: "Tools & Platforms",
-            skills: ["Git", "AWS", "Linux"]
+            title: "Tools & Systems",
+            skills: ["Linux", "Git", "CI/CD pipelines", "Docker", "AWS"]
         }
     ];
 
@@ -29,7 +25,7 @@ const Skills = () => {
     const getGridSize = () => {
         if (isXs) return 12; // Full width on mobile
         if (isSm) return 6;  // Two columns on tablet
-        return 3;            // Four columns on desktop
+        return 4;            // Three columns on desktop
     };
 
     return (
@@ -40,6 +36,9 @@ const Skills = () => {
             }}
         >
             <Container maxWidth="lg">
+                <Typography variant="h3" component="h2" sx={{ color: 'white', mb: 4, fontWeight: 600 }}>
+                    Technical Skills
+                </Typography>
                 <Grid
                     container
                     spacing={{ xs: 2, sm: 3, md: 4 }} // Responsive spacing

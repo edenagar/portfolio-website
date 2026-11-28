@@ -6,6 +6,7 @@ import { useTheme } from '@mui/material/styles';
 import { useMediaQuery } from '@mui/material';
 import Introduction from './Introduction';
 import Timeline from './Timeline';
+import Skills from './Skills';
 import { performCanvasManipulations } from './NNV';
 
 const Home = () => {
@@ -77,6 +78,9 @@ const Home = () => {
             </Grid>
             <Grid item xs={12}>
               <Timeline />
+            </Grid>
+            <Grid item xs={12}>
+              <Skills />
             </Grid>
           </Grid>
         </Container>

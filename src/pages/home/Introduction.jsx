@@ -58,7 +58,7 @@ const Introduction = () => {
                 mb: 3, // Theme spacing
               }}
             >
-              I'm a software developer and esteemed math researcher, specializing in the intricate realm of deep learning on graphs.
+              I'm an AI Research Team Lead at Unframe, working on machine learning and improving agentic workflows. I hold an M.Sc. in Mathematics from the Technion, where I researched graph neural networks.
             </Typography>
           </Grid>
         </Grid>

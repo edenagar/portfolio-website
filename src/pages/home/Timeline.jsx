@@ -13,31 +13,71 @@ const experience = [
     category: "Work Experience",
     items: [
       {
-        years: "2023 - Present",
+        years: "Jul 2026 - Present",
+        title: "AI Research Team Lead at Unframe",
+        details: "Machine learning and improving agentic workflows."
+      },
+      {
+        years: "Oct 2025 - Jul 2026",
+        title: "AI Engineer at Unframe",
+        details: "Machine learning and improving agentic processes."
+      },
+      {
+        years: "Mar 2024 - Oct 2025",
         title: "Teaching Assistant at the Technion",
         details: "Introduction to Machine Learning, Numerical Analysis, Complex Analysis"
       },
       {
-        years: "2021 - 2023",
-        title: "Full-Stack Developer at WIX Home",
-        details: "Developing, debugging, and contributing to one of the most visited dashboard online"
+        years: "Mar 2023 - Oct 2025",
+        title: "Researcher at the Technion",
+        details: "Mathematical Foundations of Deep Learning Lab"
       },
-      { years: "2020 - 2021", title: "Freelancer" },
-      { years: "2019 - 2020", title: "thub-Technion" },
+      {
+        years: "Feb 2021 - May 2023",
+        title: "Full-Stack Developer at Wix Home",
+        details: "Engineered and maintained dashboard features, improving backend performance and frontend UX."
+      },
     ]
   },
   {
     category: "Education",
     items: [
       {
-        years: "2023 - Present",
-        title: "M.Sc. at Technion - Israel Institute of Technology",
-        details: "Mathematical Foundations of Deep Learning, Department of Mathematics (GPA: 94)\nResearch: Schrödinger Graph Convolutional Deep Neural Networks"
+        years: "Mar 2023 - Oct 2025",
+        title: "M.Sc. in Mathematics at Technion - Israel Institute of Technology",
+        details: "GPA: 94. Mathematical foundations of deep learning; thesis research on graph neural networks under Dr. Ron Levie."
       },
       {
-        years: "2019 - 2023",
-        title: "B.Sc. at Technion - Israel Institute of Technology",
-        details: "Mathematics and Computer Science, received dean's excellence award"
+        years: "2019 - Apr 2023",
+        title: "B.Sc. in Mathematics with Computer Science at Technion - Israel Institute of Technology",
+        details: "Dean's Excellence Award recipient"
+      }
+    ]
+  },
+  {
+    category: "Publications",
+    items: [
+      {
+        years: "NeurIPS 2026 · Accepted poster",
+        title: "Beyond Oversquashing: Understanding Signal Propagation in GNNs Via Observables",
+        details: "Eden Nagar, Ya-Wei Eileen Lin, Ron Levie"
+      }
+    ]
+  },
+  {
+    category: "Projects",
+    items: [
+      {
+        title: "DNA sequence aligner",
+        details: "Extended the Needleman-Wunsch algorithm with a normal weight distribution and built a UI for Prof. Ayelet Lamm's Lab at the Technion AI Hub."
+      },
+      {
+        title: "Additional projects",
+        details: "Deep learning, sequential analysis, face recognition, cryptography, and multi-agent systems."
+      },
+      {
+        years: "2025",
+        title: "2nd Place — Technion Hackathon"
       }
     ]
   }
@@ -89,7 +129,7 @@ const HorizontalTimeline = () => {
                   {index !== section.items.length - 1 && <TimelineConnector />}
                 </TimelineSeparator>
                 <TimelineContent sx={{ pb: 3 }}>
-                  <Typography
+                  {item.years && <Typography
                     variant="caption"
                     component="p"
                     sx={{
@@ -102,7 +142,7 @@ const HorizontalTimeline = () => {
                     }}
                   >
                     {item.years}
-                  </Typography>
+                  </Typography>}
                   <Typography
                     variant="h6"
                     component="h3"
