@@ -1,23 +1,43 @@
+import { useEffect, useRef, useState } from 'react';
 import Button from '@mui/material/Button';
 import { Link } from 'react-router-dom';
-
-const nodes = [[42,160],[80,92],[102,211],[135,135],[158,50],[183,194],[213,100],[239,242],[263,158],[287,55],[320,204],[344,110],[381,157]];
-const signal = 'M42 160 135 135 213 100 263 158 344 110 381 157';
+import { performCanvasManipulations } from './NNV';
 
 function GraphFigure() {
+  const canvas = useRef(null);
+  const network = useRef(null);
+  const [playing, setPlaying] = useState(null);
+
+  useEffect(() => {
+    const animation = performCanvasManipulations(canvas.current);
+    if (!animation) return;
+    network.current = animation;
+    const motion = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+    const syncPreference = () => setPlaying(!motion?.matches);
+    syncPreference();
+    motion?.addEventListener('change', syncPreference);
+    return () => {
+      motion?.removeEventListener('change', syncPreference);
+      animation.pause();
+      network.current = null;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (playing) network.current?.play();
+    else network.current?.pause();
+  }, [playing]);
+
   return (
-    <figure className="graph-figure" aria-hidden="true">
-      <svg viewBox="0 0 420 278" focusable="false">
-        <g fill="none" stroke="#48877f" strokeWidth="1.2">
-          <path d="M42 160 80 92 158 50 213 100 287 55 344 110 381 157 320 204 239 242 183 194 102 211 42 160 M80 92 135 135 102 211 M158 50 135 135 183 194 213 100 M183 194 263 158 239 242 M287 55 263 158 320 204 344 110" />
-          <path d={signal} stroke="#f3ad7f" strokeWidth="1.8" />
-          <path className="graph-signal" d={signal} stroke="#fff0cb" strokeWidth="3" pathLength="100" />
-        </g>
-        {nodes.map(([x,y]) => <circle key={x} cx={x} cy={y} r="4" fill="#a5c8bd" stroke="#172824" strokeWidth="2" />)}
-        <circle cx="263" cy="158" r="14" fill="none" stroke="#c98b60" />
-        <circle cx="263" cy="158" r="6" fill="#ffbb8d" />
-      </svg>
-      <figcaption><span>Fig. 01</span>Signal propagation</figcaption>
+    <figure className="graph-figure">
+      <canvas ref={canvas} width="800" height="560" role="img" aria-label="A branching 3D neural network with signals traveling from its center to its tips." />
+      <figcaption>
+        <span><b>Fig. 01</b> Signal propagation</span>
+        {playing !== null && <span className="graph-controls">
+          <button type="button" aria-label={`${playing ? 'Pause' : 'Play'} network animation`} onClick={() => setPlaying(!playing)}>{playing ? 'Pause' : 'Play'}</button>
+          <button type="button" aria-label="Regenerate network" onClick={() => network.current.regenerate()}>Regenerate</button>
+        </span>}
+      </figcaption>
     </figure>
   );
 }

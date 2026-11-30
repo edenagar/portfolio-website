@@ -10,6 +10,7 @@ test('the research link keeps the home route and moves focus to the paper headin
   const root = createRoot(container);
   global.IS_REACT_ACT_ENVIRONMENT = true;
   const scroll = jest.fn();
+  const context = jest.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null);
   try {
     act(() => root.render(<HashRouter><Navbar /><Home /></HashRouter>));
     const paper = container.querySelector('#research');
@@ -28,6 +29,7 @@ test('the research link keeps the home route and moves focus to the paper headin
     expect(scrollHome).toHaveBeenCalledWith({ block: 'start' });
   } finally {
     act(() => root.unmount());
+    context.mockRestore();
     container.remove();
     window.history.replaceState(null, '', '#/');
     delete global.IS_REACT_ACT_ENVIRONMENT;
