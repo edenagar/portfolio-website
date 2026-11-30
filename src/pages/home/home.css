@@ -16,14 +16,9 @@
 .hero-actions .research-button:focus-visible { outline: 2px solid var(--text); outline-offset: 4px; }
 .text-link, .paper-link { text-decoration-thickness: 1px; text-decoration-color: #85808f; }
 .text-link:hover, .paper-link:hover { color: var(--accent); text-decoration-color: currentColor; }
-.graph-figure { min-width: 0; }
+.graph-figure { position: relative; min-width: 0; }
 .graph-figure canvas { display: block; width: 100%; height: clamp(290px, 31vw, 420px); object-fit: contain; }
-.graph-figure figcaption { display: flex; align-items: center; justify-content: space-between; gap: 0 12px; flex-wrap: wrap; padding-block: 3px; border-top: 1px solid var(--line); font-size: .8rem; }
-.figure-title { font-weight: 600; }
-.figure-title i { color: var(--muted); margin-left: .35em; font-weight: 400; font-style: normal; }
-.graph-controls { display: flex; gap: 8px; }
-.graph-controls button { border: 0; padding: 0 2px; min-height: 44px; min-width: 44px; font: inherit; color: var(--accent); background: none; cursor: pointer; }
-.graph-controls button:hover { text-decoration: underline; text-underline-offset: .23em; }
+.network-toggle { position: absolute; inset: 0; width: 100%; border: 0; background: transparent; cursor: pointer; }
 .editorial-row { display: grid; grid-template-columns: minmax(10rem, 1fr) minmax(0, 3fr); gap: clamp(24px, 5vw, 72px); padding-block: clamp(32px, 4vw, 56px); border-top: 1px solid var(--line); }
 .editorial-row h2 { font-size: clamp(1.2rem, 1.8vw, 1.5rem); font-weight: 550; letter-spacing: -.035em; }
 .editorial-row p, .skill-list dd { color: var(--muted); line-height: 1.6; }
@@ -55,7 +50,6 @@
 .skill-list > div { display: grid; grid-template-columns: minmax(130px, .85fr) 2.5fr; gap: 16px; }
 .skill-list dd { font-size: .94rem; }
 @media (max-width: 900px) {
-  .figure-title i { display: block; margin: 0; }
   .project-feature { grid-template-columns: minmax(0, 1fr); }
   .alignment { justify-self: start; }
 }
@@ -65,13 +59,10 @@
   .hero-inner { gap: 12px; padding-block: 36px 15px; }
   .hero-actions { margin-top: 18px; }
   .graph-figure canvas { height: clamp(230px, 65vw, 325px); }
-  .graph-figure figcaption { font-size: .78rem; }
-  .figure-title i { display: inline; margin-left: .25em; }
   .editorial-row { gap: 22px; }
   .editorial-row h2 { color: var(--accent); }
   .skill-list > div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
 }
 @media (max-width: 410px) {
-  .figure-title i { display: block; margin: 0; }
   .dated { flex-direction: column; }
 }

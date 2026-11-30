@@ -31,13 +31,12 @@ function GraphFigure() {
   return (
     <figure className="graph-figure">
       <canvas ref={canvas} width="570" height="550" role="img" aria-label="A branching 3D neural network with signals traveling from its center to its tips." />
-      <figcaption>
-        <span className="figure-title">Neural network <i>by Eden Nagar</i></span>
-        {playing !== null && <span className="graph-controls">
-          <button type="button" aria-label={`${playing ? 'Pause' : 'Play'} network animation`} onClick={() => setPlaying(!playing)}>{playing ? 'Pause' : 'Play'}</button>
-          <button type="button" aria-label="Regenerate network" onClick={() => network.current.regenerate()}>Regenerate</button>
-        </span>}
-      </figcaption>
+      {playing !== null && (
+        <button className="network-toggle" type="button"
+          aria-label={`${playing ? 'Pause' : 'Play'} network animation`}
+          title={`${playing ? 'Pause' : 'Play'} network animation`}
+          onClick={() => setPlaying(!playing)} />
+      )}
     </figure>
   );
 }
