@@ -27,7 +27,7 @@ const Microblog = () => {
                 sx={{ width: '30%', height: 'auto', mb: 1, display: 'block', mx: 'auto' }}
               />
             )}
-            <Typography variant="caption" sx={{ color: 'gray' }}>
+            <Typography variant="caption" sx={{ color: '#bbb' }}>
               {post.date}
             </Typography>
           </CardContent>

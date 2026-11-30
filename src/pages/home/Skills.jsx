@@ -7,8 +7,8 @@ const skills = [
 export default function Skills() {
   return (
     <section className="editorial-row" aria-labelledby="skills">
-      <div><p className="eyebrow">05 / Toolkit</p><h2 id="skills">Technical skills</h2></div>
-      <dl className="entries skill-list">
+      <h2 id="skills" tabIndex={-1}>Technical skills</h2>
+      <dl className="skill-list">
         {skills.map(([label, value]) => (
           <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
         ))}

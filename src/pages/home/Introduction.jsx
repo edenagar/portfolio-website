@@ -30,9 +30,9 @@ function GraphFigure() {
 
   return (
     <figure className="graph-figure">
-      <canvas ref={canvas} width="800" height="560" role="img" aria-label="A branching 3D neural network with signals traveling from its center to its tips." />
+      <canvas ref={canvas} width="570" height="550" role="img" aria-label="A branching 3D neural network with signals traveling from its center to its tips." />
       <figcaption>
-        <span><b>Fig. 01</b> Signal propagation</span>
+        <span className="figure-title">Neural network <i>by Eden Nagar</i></span>
         {playing !== null && <span className="graph-controls">
           <button type="button" aria-label={`${playing ? 'Pause' : 'Play'} network animation`} onClick={() => setPlaying(!playing)}>{playing ? 'Pause' : 'Play'}</button>
           <button type="button" aria-label="Regenerate network" onClick={() => network.current.regenerate()}>Regenerate</button>
@@ -45,17 +45,19 @@ function GraphFigure() {
 export default function Introduction() {
   return (
     <section className="hero" aria-labelledby="name">
-      <div>
-        <p className="eyebrow"><span className="accent-rule" />Mathematics &amp; machine learning</p>
-        <h1 id="name" tabIndex={-1}>Eden Nagar</h1>
-        <p className="role">AI Research Team Lead at Unframe</p>
-        <p className="hero-bio">At the Technion, I studied how information travels through graph neural networks for my M.Sc. in Mathematics.</p>
-        <div className="hero-actions">
-          <Button className="research-button" component={Link} to="/#research" disableRipple>Explore my research <span aria-hidden="true">↓</span></Button>
-          <a className="text-link" href="mailto:nagar.eden6@gmail.com">Contact me</a>
+      <div className="hero-inner page-width">
+        <div className="intro-copy">
+          <p className="field">Mathematics &amp; machine learning</p>
+          <h1 id="name" tabIndex={-1}>Eden Nagar</h1>
+          <p className="role">AI Research Team Lead at Unframe</p>
+          <p className="hero-bio">For my M.Sc. in Mathematics at the Technion, I studied how information travels through graph neural networks.</p>
+          <div className="hero-actions">
+            <Button className="research-button" component={Link} to="/#research" disableRipple>View research <span aria-hidden="true">↓</span></Button>
+            <a className="text-link" href="mailto:nagar.eden6@gmail.com">Email me <span aria-hidden="true">↗</span></a>
+          </div>
         </div>
+        <GraphFigure />
       </div>
-      <GraphFigure />
     </section>
   );
 }

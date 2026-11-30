@@ -7,7 +7,7 @@ test.each([false, true])('draws a network and respects reduced motion: %s', redu
   const media = Object.assign(new EventTarget(), { matches: reduced });
   const originalMatchMedia = window.matchMedia;
   window.matchMedia = () => media;
-  const ctx = Object.fromEntries(['fillRect', 'beginPath', 'moveTo', 'lineTo', 'arc', 'fill', 'stroke'].map(key => [key, jest.fn()]));
+  const ctx = Object.fromEntries(['clearRect', 'beginPath', 'moveTo', 'lineTo', 'arc', 'fill', 'stroke'].map(key => [key, jest.fn()]));
   jest.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(ctx);
   const request = jest.spyOn(window, 'requestAnimationFrame').mockReturnValue(42);
   const cancel = jest.spyOn(window, 'cancelAnimationFrame').mockImplementation(() => {});

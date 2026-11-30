@@ -10,9 +10,18 @@ test('the research link keeps the home route and moves focus to the paper headin
   const root = createRoot(container);
   global.IS_REACT_ACT_ENVIRONMENT = true;
   const scroll = jest.fn();
+  const scrollHome = jest.spyOn(window, 'scrollTo').mockImplementation(() => {});
   const context = jest.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null);
   try {
     act(() => root.render(<HashRouter><Navbar /><Home /></HashRouter>));
+    expect(document.activeElement).toBe(document.body);
+    expect(scrollHome).not.toHaveBeenCalled();
+    const projectLink = container.querySelector('nav a[href="#/#projects"]');
+    expect(projectLink).not.toBeNull();
+    const projects = container.querySelector('#projects');
+    projects.closest('section').scrollIntoView = jest.fn();
+    act(() => projectLink.click());
+    expect(document.activeElement).toBe(projects);
     const paper = container.querySelector('#research');
     paper.closest('section').scrollIntoView = scroll;
     const link = container.querySelector('.hero a[href="#/#research"]');
@@ -22,14 +31,15 @@ test('the research link keeps the home route and moves focus to the paper headin
     expect(document.activeElement).toBe(paper);
     expect(scroll).toHaveBeenCalledWith({ block: 'start' });
     const name = container.querySelector('h1');
-    const scrollHome = jest.fn();
-    name.closest('section').scrollIntoView = scrollHome;
+    name.closest('section').scrollIntoView = jest.fn();
     act(() => container.querySelector('.brand').click());
     expect(document.activeElement).toBe(name);
-    expect(scrollHome).toHaveBeenCalledWith({ block: 'start' });
+    expect(scrollHome).toHaveBeenCalledWith(0, 0);
+    expect(document.getElementById(paper.getAttribute('aria-describedby'))).toBe(container.querySelector('.venue'));
   } finally {
     act(() => root.unmount());
     context.mockRestore();
+    scrollHome.mockRestore();
     container.remove();
     window.history.replaceState(null, '', '#/');
     delete global.IS_REACT_ACT_ENVIRONMENT;

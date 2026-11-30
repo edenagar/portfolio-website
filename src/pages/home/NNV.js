@@ -23,12 +23,11 @@ const performCanvasManipulations = (canvas, sizeMultiplier = 0.65) => {
 				addedGlowSpeed: .05,
 				rotVelX: .0008,
 				rotVelY: .0005,
-				repaintColor: '#111',
 				connectionColor: 'hsla(249,60%,light%,alp)',
 				rootColor: 'hsla(0,60%,light%,alp)',
 				endColor: 'hsla(285 ,70%,light%,alp)',
 				dataColor: 'hsla(40,80%,light%,alp)',
-				wireframeWidth: .1,
+				wireframeWidth: .85,
 				wireframeColor: '#88f',
 				depth: 250,
 				focalLength: 250,
@@ -330,8 +329,7 @@ const performCanvasManipulations = (canvas, sizeMultiplier = 0.65) => {
 		function drawFrame() {
 
 			ctx.globalCompositeOperation = 'source-over';
-			ctx.fillStyle = opts.repaintColor;
-			ctx.fillRect(0, 0, w, h);
+			ctx.clearRect(0, 0, w, h);
 
 			++tick;
 

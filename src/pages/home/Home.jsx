@@ -12,42 +12,45 @@ export default function Home() {
     const heading = document.getElementById(location.hash.slice(1));
     if (heading) {
       heading.focus({ preventScroll: true });
-      (heading.closest('section') || heading).scrollIntoView({ block: 'start' });
+      if (heading.id === 'name') window.scrollTo(0, 0);
+      else (heading.closest('section') || heading).scrollIntoView({ block: 'start' });
     }
   }, [location]);
 
   return (
-    <div className="portfolio page-width">
+    <div className="portfolio">
       <Introduction />
-      <section className="paper-feature" aria-labelledby="research">
-        <div className="feature-rail">
-          <p className="eyebrow">01 / Publication</p>
-          <p className="venue" id="venue">NeurIPS 2026</p>
-          <span className="poster-status" id="poster-status">Accepted poster</span>
-        </div>
-        <div>
-          <h2 tabIndex={-1} id="research" aria-describedby="venue poster-status">Beyond Oversquashing: Understanding Signal Propagation in GNNs Via Observables</h2>
-          <p className="byline"><strong>Eden Nagar</strong>, Ya-Wei Eileen Lin, Ron Levie</p>
-          <div className="paper-question">
-            <p className="eyebrow">The question</p>
-            <p>How can we tell how much information from one part of a graph reaches another?</p>
-            <p>We use observables to measure where a signal is concentrated and how much of it reaches a chosen region.</p>
-            <a className="paper-link" href="https://arxiv.org/abs/2605.13383">Read on arXiv <span aria-hidden="true">↗</span></a>
+      <div className="page-width">
+        <section className="editorial-row paper-feature" aria-labelledby="publication">
+          <h2 id="publication">Publication</h2>
+          <article>
+            <p className="venue" id="paper-venue"><strong>NeurIPS 2026</strong>{' '}<span>Accepted poster</span></p>
+            <h3 tabIndex={-1} id="research" aria-describedby="paper-venue">Beyond Oversquashing: Understanding Signal Propagation in GNNs Via Observables</h3>
+            <p className="byline"><strong>Eden Nagar</strong>, Ya-Wei Eileen Lin, Ron Levie</p>
+            <p className="abstract">How much information from one part of a graph reaches another? We use observables to measure where a signal is concentrated and how much of it reaches a chosen region.</p>
+            <a className="paper-link" href="https://arxiv.org/abs/2605.13383">Read the paper on arXiv <span aria-hidden="true">↗</span></a>
+          </article>
+        </section>
+        <section className="editorial-row project" aria-labelledby="projects">
+          <h2 id="projects" tabIndex={-1}>Projects</h2>
+          <div>
+            <div className="project-feature">
+              <div>
+                <h3 id="aligner" tabIndex={-1}>DNA sequence aligner</h3>
+                <p className="project-context">Prof. Ayelet Lamm’s Lab · Technion AI Hub</p>
+                <p>I extended the Needleman-Wunsch algorithm with a normal weight distribution and built the lab’s interface for aligning DNA sequences.</p>
+              </div>
+              <figure className="alignment" aria-label="Illustration of a gap between two aligned DNA sequences">
+                <div aria-hidden="true"><span>A</span><span>C</span><span>G</span><span>T</span><span>A</span><span>A</span><span>C</span><span>–</span><span>T</span><span>A</span></div>
+                <figcaption>Sequence alignment</figcaption>
+              </figure>
+            </div>
+            <p className="other-projects">Other projects span deep learning, sequential analysis, face recognition, cryptography, and multi-agent systems.</p>
           </div>
-        </div>
-      </section>
-      <section className="editorial-row project" aria-labelledby="aligner">
-        <p className="eyebrow">02 / Selected project</p>
-        <div>
-          <h2 id="aligner">DNA sequence aligner</h2>
-          <p className="project-context">Prof. Ayelet Lamm’s Lab · Technion AI Hub</p>
-          <p>To align DNA sequences, I extended the Needleman-Wunsch algorithm with a normal weight distribution. I also built the user interface for the lab.</p>
-          <p className="eyebrow related">Other project topics</p>
-          <p>Deep learning, sequential analysis, face recognition, cryptography, and multi-agent systems.</p>
-        </div>
-      </section>
-      <Timeline />
-      <Skills />
+        </section>
+        <Timeline />
+        <Skills />
+      </div>
     </div>
   );
 }
